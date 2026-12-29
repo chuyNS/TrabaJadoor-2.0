@@ -1,0 +1,50 @@
+
+name: Extract Trabajadoor Project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Extract project files
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+
+          archive = Path("trabajadoor-timepay-preview.zip")
+
+          with zipfile.ZipFile(archive) as z:
+              for item in z.infolist():
+                  name = item.filename
+                  if not name.startswith("project/"):
+                      continue
+                  if "node_modules/" in name or "/.git/" in name:
+                      continue
+                  relative = Path(name).relative_to("project")
+                  if not str(relative) or str(relative) == ".":
+                      continue
+                  destination = Path(".") / relative
+                  if item.is_dir():
+                      destination.mkdir(parents=True, exist_ok=True)
+                  else:
+                      destination.parent.mkdir(parents=True, exist_ok=True)
+                      destination.write_bytes(z.read(item))
+
+          PY
+
+      - name: Save extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract Trabajadoor project" || echo "No changes to commit"
+          git push
