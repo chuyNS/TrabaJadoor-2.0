@@ -20,7 +20,7 @@ jobs:
           import zipfile
           from pathlib import Path
 
-          archive = Path("trabajadoor-timepay-preview.zip")
+          archive = Path("Trabajadoor-complete 3.0.zip")
 
           with zipfile.ZipFile(archive) as z:
               for item in z.infolist():
