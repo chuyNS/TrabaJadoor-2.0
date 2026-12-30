@@ -574,3 +574,58 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .clock-face span { color:var(--muted); font-size:11px; }
 @media(max-width:820px) { .earnings-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .timepay-grid { grid-template-columns:1fr; } .earnings-hero { padding:21px; } }
 @media(max-width:480px) { .timepay-panel { padding:17px; } .timepay-fields { grid-template-columns:1fr; } .timepay-fields label:last-child { grid-column:auto; } .earnings-stat { padding:13px; } .earnings-stat strong { font-size:17px; } }
+/* TRABAJADOOR DARK THEME */
+:root {
+  color-scheme: dark;
+  --background: #090d0b;
+  --foreground: #f2f7f3;
+}
+
+html, body, #root {
+  background: #090d0b !important;
+  color: #f2f7f3 !important;
+}
+
+body {
+  background-color: #090d0b !important;
+}
+
+header, nav, footer {
+  background: #101713 !important;
+  color: #f2f7f3 !important;
+  border-color: #26352c !important;
+}
+
+main, section, article {
+  color: #f2f7f3;
+}
+
+[class*="bg-white"],
+[class*="bg-gray-50"],
+[class*="bg-gray-100"] {
+  background-color: #151e18 !important;
+}
+
+[class*="text-gray-"],
+[class*="text-slate-"] {
+  color: #b6c5ba !important;
+}
+
+[class*="border-gray"],
+[class*="border-slate"] {
+  border-color: #2a3b30 !important;
+}
+
+button {
+  border-color: #2a4937;
+}
+
+input, textarea, select {
+  background: #151e18 !important;
+  color: #f2f7f3 !important;
+  border-color: #354b3c !important;
+}
+
+a {
+  color: #45d68a;
+}
